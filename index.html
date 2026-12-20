@@ -22,7 +22,6 @@
         <a href="#pilares">Pilares</a>
         <a href="#telas">Telas</a>
         <a href="#fluxo">Exportação</a>
-        <a href="#engenharia">Engenharia</a>
       </nav>
     </div>
   </header>
@@ -219,51 +218,6 @@
       </article>
     </section>
 
-    <section id="engenharia" class="section container">
-      <div class="section-head">
-        <p class="section-kicker">ARQUITETURA</p>
-        <h2>Por baixo do capô</h2>
-      </div>
-
-      <div class="eng-grid">
-        <div class="card">
-          <h3>Stack principal</h3>
-          <dl class="spec-list">
-            <div class="spec-row">
-              <dt>Base mobile</dt>
-              <dd>React Native &middot; Expo SDK 51</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Tipagem</dt>
-              <dd>TypeScript estrito</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Runtime Android</dt>
-              <dd>Hermes (~1,93 MB de bundle)</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Persistência</dt>
-              <dd>AsyncStorage offline-first</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Exportação</dt>
-              <dd>StorageAccessFramework, expo-print, expo-sharing</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="card">
-          <h3>Decisões de engenharia</h3>
-          <ul class="clean-list">
-            <li>Datas padronizadas no fuso local (<code>YYYY-MM-DD</code>) para evitar virada antecipada de dia às 21h em UTC-3.</li>
-            <li>Competência do cartão isolada do pagamento em caixa: <code>Na fatura</code> no detalhamento e baixa apenas na quitação.</li>
-            <li>Remoção do <code>expo-notifications</code> em favor de alertas internos, eliminando permissões de notificação e alarme exato.</li>
-            <li><code>BackHandler</code> global no Android com prioridade para modais, bottom sheets e retorno entre abas.</li>
-            <li>Proteção contra <code>NaN</code> e divisão por zero em gráficos de intervalo e barras de progresso sem lançamentos.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
