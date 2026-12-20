@@ -62,7 +62,7 @@ code {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(18, 18, 18, 0.9);
+  background: rgba(18, 18, 18, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -81,21 +81,36 @@ code {
   gap: 10px;
   font-weight: 700;
   letter-spacing: 0.05em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  max-width: 30px;
+  max-height: 30px;
+  flex-shrink: 0;
+  border-radius: 8px;
   object-fit: cover;
   border: 1px solid var(--border);
+  display: block;
+}
+
+.brand-name {
+  font-size: 1rem;
+  line-height: 1;
 }
 
 .nav {
   display: flex;
+  align-items: center;
   gap: 20px;
   font-size: 0.92rem;
   color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav a:hover {
@@ -211,7 +226,7 @@ code {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
-phone-frame-sm {
+.phone-frame-sm {
   max-width: 264px;
 }
 
@@ -224,6 +239,7 @@ phone-frame-sm {
 
 .section {
   padding: 48px 0;
+  scroll-margin-top: 72px;
 }
 
 .section-head {
@@ -354,10 +370,6 @@ phone-frame-sm {
   font-size: 1.4rem;
 }
 
-.tour-copy h3 {
-  font-size: 1.4rem;
-}
-
 .tour-copy p {
   font-size: 0.99rem;
   max-width: 56ch;
@@ -365,6 +377,17 @@ phone-frame-sm {
 
 .tour-points {
   margin-top: 16px;
+}
+
+.clean-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.clean-list li + li {
+  margin-top: 10px;
 }
 
 .modals-grid {
@@ -432,17 +455,6 @@ phone-frame-sm {
 
 .zoomable:hover {
   transform: scale(1.01);
-}
-
-.clean-list {
-  margin: 0;
-  padding-left: 18px;
-  color: var(--muted);
-  font-size: 0.93rem;
-}
-
-.clean-list li + li {
-  margin-top: 10px;
 }
 
 .footer {
@@ -559,15 +571,6 @@ phone-frame-sm {
 @media (max-width: 560px) {
   .nav {
     gap: 12px;
-    font-size: 0.82rem;
-  }
-
-  .spec-row {
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .spec-row dd {
-    text-align: left;
+    font-size: 0.84rem;
   }
 }

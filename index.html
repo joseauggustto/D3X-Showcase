@@ -5,16 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>D3X — Finanças Pessoais Offline-First</title>
   <meta name="description" content="Vitrine do D3X: aplicativo Android de finanças pessoais offline-first com carteira em regime de caixa, ciclos de cartão sem dupla contagem, modo privacidade, bloqueio por PIN e exportação local em PDF." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="D3X — Finanças Pessoais Offline-First" />
+  <meta property="og:description" content="O saldo real de hoje, sem nuvem e sem ruído. Controle de carteira, cartão, relatórios em 5 períodos e privacidade local." />
+  <meta property="og:url" content="https://joseauggustto.github.io/D3X-Showcase/" />
+  <meta property="og:image" content="https://joseauggustto.github.io/D3X-Showcase/assets/icon.png" />
   <link rel="icon" type="image/png" href="./assets/icon.png" />
   <link rel="apple-touch-icon" href="./assets/icon.png" />
-  <link rel="stylesheet" href="./style.css" />
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=2" />
 </head>
 <body id="topo">
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="#topo" aria-label="D3X">
-        <img class="brand-icon" src="./assets/icon.png" alt="Logo D3X" />
+        <img
+          class="brand-icon"
+          src="./assets/icon.png"
+          alt="Logo D3X"
+          width="30"
+          height="30"
+        />
         <span class="brand-name">D3X</span>
       </a>
       <nav class="nav" aria-label="Navegação principal">
@@ -145,8 +155,8 @@
             Logo ao abrir, o card principal traz Saldo Atual, Entradas em verde esmeralda e Saídas em coral. Abaixo, o card de Cartão de Crédito mostra a fatura atual com status, datas de fechamento e vencimento e quantidade de compras no ciclo. No topo ficam os três atalhos geométricos: olho de privacidade, sino de alertas internos e ajustes.
           </p>
           <ul id="tour-points" class="clean-list tour-points">
-            <li>Botão de ação rápida <code>+</code> fixo para novos lançamentos.</li>
-            <li>Navegação inferior enxuta entre Início, Cartão, Relatório e Extrato.</li>
+            <li>Botão de ação rápida + fixo no canto inferior direito para novos lançamentos.</li>
+            <li>Barra inferior minimalista entre Início, Cartão, Relatório e Extrato.</li>
           </ul>
         </div>
       </div>
@@ -183,14 +193,14 @@
               src="./assets/06-export-modal.jpg"
               alt="Modal de exportação com opções Salvar no dispositivo e Compartilhar"
               class="zoomable"
-              data-zoom-caption="Bottom sheet de exportação — salvamento local via StorageAccessFramework ou compartilhamento."
+              data-zoom-caption="Opções de exportação — salvamento direto na memória do celular ou compartilhamento."
             />
           </div>
           <div class="showcase-copy">
             <span class="pill pill-emerald">Armazenamento local</span>
             <h3>Salvar no dispositivo ou compartilhar</h3>
             <p>
-              Ao gerar PDF, CSV ou backup JSON, o modal exibe o nome final do arquivo (sem extensões duplicadas) e deixa você gravar direto em uma pasta escolhida no Android via <code>StorageAccessFramework</code> ou enviar pelo menu de compartilhamento.
+              Ao gerar PDF, CSV ou backup JSON, o modal exibe o nome final do arquivo (sem extensões duplicadas) e deixa você gravar direto em uma pasta escolhida na memória do celular ou enviar pelo menu de compartilhamento do Android.
             </p>
           </div>
         </article>
@@ -216,7 +226,6 @@
         </div>
       </article>
     </section>
-
   </main>
 
   <footer class="footer">
@@ -245,6 +254,6 @@
     </figure>
   </div>
 
-  <script src="./script.js"></script>
+  <script src="./script.js?v=2"></script>
 </body>
 </html>
