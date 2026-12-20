@@ -23,3 +23,6 @@ Aplicativo Android de controle financeiro pessoal feito para refletir o saldo re
 | ![Filtro fatura](./assets/05-fatura-modal.jpg) | ![Exportação](./assets/06-export-modal.jpg) | ![Bloqueio PIN](./assets/07-pin-lock.jpg) |
 
 ![PDF do Relatório gerado localmente](./assets/08-pdf-exportado.jpg)
+
+
+[![Acessar vitrine D3X](https://img.shields.io/badge/D3X-Acessar_Vitrine-10B981?style=for-the-badge&labelColor=1C1C1E)](https://joseauggustto.github.io/D3X-Showcase/)
