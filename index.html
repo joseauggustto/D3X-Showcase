@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D3X — Finanças Pessoais Offline-First</title>
+  <meta name="description" content="Vitrine do D3X: aplicativo Android de finanças pessoais offline-first com carteira em regime de caixa, ciclos de cartão sem dupla contagem, modo privacidade, bloqueio por PIN e exportação local em PDF." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body id="topo">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#topo" aria-label="D3X">
+        <svg class="brand-glyph" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="26" height="26" rx="7" fill="#1C1C1E" stroke="#10B981" stroke-width="1.5" />
+          <path d="M8 9H13.5C16.5376 9 19 11.2386 19 14C19 16.7614 16.5376 19 13.5 19H8V9Z" stroke="#10B981" stroke-width="1.8" stroke-linejoin="round" />
+          <line x1="12" y1="14" x2="20" y2="14" stroke="#F4F4F5" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <span class="brand-name">D3X</span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#pilares">Pilares</a>
+        <a href="#telas">Telas</a>
+        <a href="#fluxo">Exportação</a>
+        <a href="#engenharia">Engenharia</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="dot"></span>
+          Código privado &middot; Vitrine do projeto
+        </p>
+        <h1>O saldo real de hoje, sem nuvem e sem ruído.</h1>
+        <p class="lead">
+          O D3X foi desenhado como uma carteira pessoal de verdade: só entra no saldo atual o que já caiu ou saiu até hoje, o cartão controla ciclos e parcelas sem dupla contagem e cada arquivo fica sob controle direto no seu aparelho.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#telas">Explorar telas</a>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            id="privacy-toggle"
+            aria-pressed="false"
+            aria-label="Alternar demonstração do modo de privacidade"
+          >
+            <svg id="privacy-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span id="privacy-label">Testar modo privacidade</span>
+          </button>
+        </div>
+
+        <p class="status-note">
+          Atualmente restrito a uso próprio e testes fechados. Sem distribuição pública de APK.
+        </p>
+      </div>
+
+      <div class="hero-media">
+        <div class="phone-frame">
+          <img
+            id="hero-img"
+            class="phone-screen"
+            src="./assets/01-inicio.jpg"
+            alt="Tela inicial do D3X com Saldo Atual de R$ 5.634,84 e fatura 01/2027 em aberto"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="pilares" class="section container">
+      <div class="section-head">
+        <p class="section-kicker">CONCEITO</p>
+        <h2>Quatro decisões de produto fiel ao dia a dia</h2>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="card">
+          <span class="pill pill-emerald">Regime de caixa</span>
+          <h3>Carteira separada do que é previsão</h3>
+          <p>
+            A tela inicial consolida <strong>Saldo Atual</strong>, <strong>Entradas</strong> e <strong>Saídas</strong> efetivadas até a data local. Lançamentos futuros ficam sinalizados fora do saldo até o dia certo.
+          </p>
+        </article>
+
+        <article class="card card-amber">
+          <span class="pill pill-amber">Cartão de crédito</span>
+          <h3>Ciclos, parcelas e quitação sem duplicidade</h3>
+          <p>
+            Fechamento e vencimento configuráveis, compras parceladas distribuídas automaticamente entre faturas e pagamento parcial. Compras no crédito vão direto para o ciclo e não abatem o caixa antes da quitação.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="pill pill-neutral">5 períodos</span>
+          <h3>Relatório por Dia, Semana, Quinzena, Mês e Ano</h3>
+          <p>
+            Navegação entre períodos passados e futuros com três totais separados (<strong>Entradas</strong>, <strong>Saídas</strong> e <strong>Cartão</strong>), saldo líquido de caixa e gráfico de barras por faixa de dias.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="pill pill-coral">Privacidade local</span>
+          <h3>PIN, biometria e ocultamento em um toque</h3>
+          <p>
+            Desbloqueio local por PIN de 4 dígitos ou biometria, botão de olho na tela inicial que mascara números críticos com <code>R$ •••••</code> em todas as abas e alertas exclusivamente dentro do app.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="telas" class="section container">
+      <div class="section-head">
+        <p class="section-kicker">INTERFACE</p>
+        <h2>Tour pelas telas reais do aplicativo</h2>
+      </div>
+
+      <div class="tour-tabs" role="tablist" aria-label="Telas do D3X">
+        <button type="button" class="tour-tab is-active" role="tab" aria-selected="true" data-screen="inicio">Início</button>
+        <button type="button" class="tour-tab" role="tab" aria-selected="false" data-screen="privacidade">Privacidade</button>
+        <button type="button" class="tour-tab" role="tab" aria-selected="false" data-screen="cartao">Cartão</button>
+        <button type="button" class="tour-tab" role="tab" aria-selected="false" data-screen="relatorio">Relatório</button>
+        <button type="button" class="tour-tab" role="tab" aria-selected="false" data-screen="pin">Bloqueio PIN</button>
+      </div>
+
+      <div class="tour-panel card">
+        <div class="tour-media">
+          <div class="phone-frame phone-frame-sm">
+            <img
+              id="tour-img"
+              class="phone-screen"
+              src="./assets/01-inicio.jpg"
+              alt="Aba Início do D3X"
+            />
+          </div>
+        </div>
+
+        <div class="tour-copy">
+          <span id="tour-tag" class="pill pill-emerald">Carteira</span>
+          <h3 id="tour-title">Saldo disponível agora e resumo da fatura</h3>
+          <p id="tour-text">
+            Logo ao abrir, o card principal traz Saldo Atual, Entradas em verde esmeralda e Saídas em coral. Abaixo, o card de Cartão de Crédito mostra a fatura atual com status, datas de fechamento e vencimento e quantidade de compras no ciclo. No topo ficam os três atalhos geométricos: olho de privacidade, sino de alertas internos e ajustes.
+          </p>
+          <ul id="tour-points" class="clean-list tour-points">
+            <li>Botão de ação rápida <code>+</code> fixo para novos lançamentos.</li>
+            <li>Navegação inferior enxuta entre Início, Cartão, Relatório e Extrato.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="fluxo" class="section container">
+      <div class="section-head">
+        <p class="section-kicker">EXPORTAÇÃO E ARQUIVOS</p>
+        <h2>Da fatura mensal ao PDF salvo na pasta que você escolhe</h2>
+      </div>
+
+      <div class="modals-grid">
+        <article class="card showcase-card">
+          <div class="media-box">
+            <img
+              src="./assets/05-fatura-modal.jpg"
+              alt="Modal Relatório da Fatura do Cartão com seleção Por Mês/Ano em 04/2027"
+              class="zoomable"
+              data-zoom-caption="Relatório da Fatura do Cartão — filtro por ciclo específico (04/2027)."
+            />
+          </div>
+          <div class="showcase-copy">
+            <span class="pill pill-amber">Consulta por ciclo</span>
+            <h3>Filtro direto por fatura e histórico</h3>
+            <p>
+              Permite gerar relatório da <strong>Fatura Atual (Em aberto)</strong>, de qualquer mês/ano futuro ou passado (como <code>04/2027</code>, ciclo <code>06/03/2027 a 05/04/2027</code>) ou de <strong>Todas / Histórico</strong>, já exibindo o total antes da exportação.
+            </p>
+          </div>
+        </article>
+
+        <article class="card showcase-card">
+          <div class="media-box">
+            <img
+              src="./assets/06-export-modal.jpg"
+              alt="Modal de exportação com opções Salvar no dispositivo e Compartilhar"
+              class="zoomable"
+              data-zoom-caption="Bottom sheet de exportação — salvamento local via StorageAccessFramework ou compartilhamento."
+            />
+          </div>
+          <div class="showcase-copy">
+            <span class="pill pill-emerald">Armazenamento local</span>
+            <h3>Salvar no dispositivo ou compartilhar</h3>
+            <p>
+              Ao gerar PDF, CSV ou backup JSON, o modal exibe o nome final do arquivo (sem extensões duplicadas) e deixa você gravar direto em uma pasta escolhida no Android via <code>StorageAccessFramework</code> ou enviar pelo menu de compartilhamento.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <article class="card pdf-showcase">
+        <div class="pdf-head">
+          <div>
+            <span class="pill pill-coral">PDF gerado offline</span>
+            <h3>Documento pronto para arquivar, sem dupla contagem</h3>
+            <p>
+              O PDF resume o intervalo selecionado em cinco indicadores e detalha cada lançamento com a coluna <strong>Saldo Progressivo</strong>. Compras no cartão aparecem marcadas como <code>Na fatura</code> em âmbar, preservando o saldo real de caixa. Clique na imagem para ampliar.
+            </p>
+          </div>
+        </div>
+        <div class="pdf-frame">
+          <img
+            src="./assets/08-pdf-exportado.jpg"
+            alt="PDF do Relatório mensal gerado localmente pelo aplicativo com tabela de lançamentos e coluna Saldo Progressivo"
+            class="zoomable"
+            data-zoom-caption="Relatório PDF Dez/26 — compras no cartão marcadas como 'Na fatura' sem alterar o Saldo Progressivo."
+          />
+        </div>
+      </article>
+    </section>
+
+    <section id="engenharia" class="section container">
+      <div class="section-head">
+        <p class="section-kicker">ARQUITETURA</p>
+        <h2>Por baixo do capô</h2>
+      </div>
+
+      <div class="eng-grid">
+        <div class="card">
+          <h3>Stack principal</h3>
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt>Base mobile</dt>
+              <dd>React Native &middot; Expo SDK 51</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Tipagem</dt>
+              <dd>TypeScript estrito</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Runtime Android</dt>
+              <dd>Hermes (~1,93 MB de bundle)</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Persistência</dt>
+              <dd>AsyncStorage offline-first</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Exportação</dt>
+              <dd>StorageAccessFramework, expo-print, expo-sharing</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="card">
+          <h3>Decisões de engenharia</h3>
+          <ul class="clean-list">
+            <li>Datas padronizadas no fuso local (<code>YYYY-MM-DD</code>) para evitar virada antecipada de dia às 21h em UTC-3.</li>
+            <li>Competência do cartão isolada do pagamento em caixa: <code>Na fatura</code> no detalhamento e baixa apenas na quitação.</li>
+            <li>Remoção do <code>expo-notifications</code> em favor de alertas internos, eliminando permissões de notificação e alarme exato.</li>
+            <li><code>BackHandler</code> global no Android com prioridade para modais, bottom sheets e retorno entre abas.</li>
+            <li>Proteção contra <code>NaN</code> e divisão por zero em gráficos de intervalo e barras de progresso sem lançamentos.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">D3X</strong>
+        <p class="footer-note">
+          Código-fonte mantido em repositório privado. Página publicada exclusivamente como vitrine e portfólio.
+        </p>
+      </div>
+      <div class="palette" aria-label="Paleta de cores do aplicativo">
+        <span class="swatch" style="--c: #121212" title="Preto Carvão #121212"></span>
+        <span class="swatch" style="--c: #1C1C1E" title="Cinza Grafite #1C1C1E"></span>
+        <span class="swatch" style="--c: #10B981" title="Verde Esmeralda #10B981"></span>
+        <span class="swatch" style="--c: #F87171" title="Coral #F87171"></span>
+        <span class="swatch" style="--c: #F59E0B" title="Âmbar #F59E0B"></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Visualização ampliada">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Fechar visualização">Fechar</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
